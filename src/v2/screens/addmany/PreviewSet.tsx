@@ -81,7 +81,10 @@ export function PreviewSet({
       const card = byNumber.get(unpadded(l.number));
       if (!card) continue;
       const finish = l.finish ?? view.finishesFor(card.collectorNumber, card.variants)[0] ?? "normal";
-      out.push({ cardId: card.id, finish, setId: set.id, number: card.collectorNumber });
+      const unit = l.finish
+        ? view.priceFor(card.collectorNumber, finish)
+        : (view.headlinePriceFor(card) ?? view.priceFor(card.collectorNumber, finish));
+      out.push({ cardId: card.id, finish, setId: set.id, number: card.collectorNumber, price: unit });
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- finishesFor changes identity each render; the inputs below decide the result
